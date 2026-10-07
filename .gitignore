@@ -1,0 +1,49 @@
+# ---- 构建产物 ----------------------------------------------------------
+# build.py 把 src/part*.h 拼成 Snake.cpp，build.bat 再编译它。
+# 两者都是生成物，源码在 src/ 里。
+#
+# 前面带 / 是必须的：不加斜杠的 "Snake.exe" 会连同
+# site/download/Snake.exe 一起忽略掉，而那一份是要提交的下载文件。
+/Snake.cpp
+/games/Snake/Snake.cpp
+/games/Snake/Snake.exe
+_tmp/
+*.o
+*.obj
+*.res
+
+# make_icon.py / make_mark.py 在每次 build.bat 里重跑，
+# 这几个尺寸的 mark 和对比图都是它们的输出（mark.png 是手工校对的基准，保留）。
+games/Snake/icon/mark_32.png
+games/Snake/icon/mark_64.png
+games/Snake/icon/mark_128.png
+games/Snake/icon/_mark_cmp.png
+
+# ---- 运行时状态 --------------------------------------------------------
+# 玩家的设置（语言/皮肤/灵敏度/音量…）。程序自己会重建。
+snake_arena.ini
+snake_selftest.txt
+flick_log.txt
+clip/
+*.bmp
+
+# ---- Python ------------------------------------------------------------
+__pycache__/
+*.pyc
+
+# ---- 字形烘焙的输入字体 ------------------------------------------------
+# 三个 Noto Sans 合计 38 MB，而烘焙产物 src/part01b_glyphs.h 已经入库。
+# 只有要改文案/加语言需要重新烘焙时才用得上，见 i18n/bake_glyphs.py 顶部说明。
+_fonts/
+
+# ---- 校对与截图工具产物 ------------------------------------------------
+# site/_verify/tags.js 本身要提交（用来校验 index.html 标签配对），
+# 但它跑出来的截图和 headless 浏览器 profile 不提交。
+site/_verify/*.png
+site/_verify/prof/
+site/_verify/prof*/
+
+# ---- 系统垃圾 ----------------------------------------------------------
+Thumbs.db
+desktop.ini
+.DS_Store
