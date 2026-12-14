@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNAKE ARENA — 贪吃蛇大作战 · 单文件 Windows 游戏</title>
+<meta name="description" content="SNAKE ARENA：用 C++17 + 纯 Win32/GDI 手写的 slither.io 风格贪吃蛇大作战。单文件 exe，零依赖、零素材，14 条蛇同场竞技，10 种语言，实时合成配乐。">
+<meta name="theme-color" content="#05060d">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="SNAKE ARENA — 贪吃蛇大作战">
+<meta property="og:description" content="C++17 + 纯 Win32/GDI 手写的多人贪吃蛇。单文件 exe，零依赖，全程程序化渲染，实时合成配乐。">
+<meta property="og:image" content="assets/img/icon.png">
+
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/snake.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/img/icon.png">
+<link rel="apple-touch-icon" href="assets/img/icon.png">
+</head>
+<body>
+
+<!-- ================= 导航 ================= -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <img class="brand-logo" src="assets/img/mark.png" alt="" width="30" height="30" srcset="assets/img/mark.png 1x">
+      SNAKE <em>ARENA</em>
+    </a>
+    <div class="nav-links">
+      <a href="#features">特性</a>
+      <a href="#gallery">截图</a>
+      <a href="#rules">玩法</a>
+      <a href="#tech">技术</a>
+      <a class="nav-cta" href="#download">获取游戏</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1 class="hero-logo">SNAKE<span>ARENA</span></h1>
+    <p class="hero-tag">EAT &nbsp;·&nbsp; GROW &nbsp;·&nbsp; SURVIVE</p>
+    <p class="hero-sub">
+      一条永远向前、无法停下的蛇。你只能<strong>转向</strong>，身体沿着来路生长——
+      吃出一条巨蛇，或者把对手逼上你的身体，看它整条炸成一地食物。
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="download/Snake.exe" download>
+        ⬇ 下载 Snake.exe
+      </a>
+      <a class="btn btn-ghost" href="#launch">看启动动画</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>14</b><span>同场蛇数</span></div>
+      <div class="stat"><b>31</b><span>可选皮肤</span></div>
+      <div class="stat"><b>60</b><span>帧固定步进</span></div>
+      <div class="stat"><b>0</b><span>外部素材</span></div>
+      <div class="stat"><b>986 KB</b><span>单文件体积</span></div>
+    </div>
+
+    <figure class="hero-video" id="launch">
+      <video src="assets/video/launch.mp4" poster="assets/img/title.png"
+             controls loop muted playsinline preload="metadata" width="1280" height="720">
+        你的浏览器不支持内嵌视频，可以直接下载
+        <a href="assets/video/launch.mp4">launch.mp4</a>。
+      </video>
+      <figcaption>
+        启动动画 · 15 秒 · 1280×720 / 60 fps ——
+        游戏内实时渲染，配乐由程序在录制时同步合成
+      </figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= 特性 ================= -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Features</span>
+      <h2>它为什么<span class="grad">停不下来</span></h2>
+      <p class="lead">
+        这不是经典贪吃蛇。没有格子，没有暂停键——你是一颗只进不退的蛇头，
+        整个战场由 14 条蛇、一块圆形竞技场和两千多颗食物共同构成。
+      </p>
+    </div>
+
+    <div class="grid">
+      <article class="card reveal" style="--accent: var(--green)">
+        <div class="card-icon">🐍</div>
+        <h3>14 条蛇同场竞技</h3>
+        <p>你加上 13 个 AI 对手，各自拥有独立皮肤与名字，在同一个圆形竞技场里抢夺食物、互相围堵。</p>
+      </article>
+
+      <article class="card reveal" style="--accent: var(--cyan)">
+        <div class="card-icon">🧠</div>
+        <h3>会围猎的 Bot AI</h3>
+        <p>每个机器人朝前方张开<strong>十一条射线、180° 视野</strong>，逐条打分再选最优。撞墙与撞蛇的惩罚差两个数量级，所以它宁可绕开同类也不贴边；一条与正前方夹角成正比的微小扣分抑制了相邻候选之间的抖动，而点积过滤让侧后方的食物直接被忽略——机器人不会再为一个食物原地打转。十三台 AI 因此能整场存活并互相围猎，而不是一个个撞死。</p>
+      </article>
+
+      <article class="card reveal" style="--accent: var(--pink)">
+        <div class="card-icon">💥</div>
+        <h3>死亡即盛宴</h3>
+        <p>任何一条蛇撞死，它的整条身体都会转化为<strong>一串可食用的光点</strong>，沿着它生前的行进路线铺开。一次成功的击杀，就是一顿巨型大餐——而且这串食物会在约半分钟后消散，所以你得<strong>赶在别人之前去抢</strong>。</p>
+      </article>
+
+      <article class="card reveal" style="--accent: var(--cyan)">
+        <div class="card-icon">💠</div>
+        <h3>六种食物形态</h3>
+        <p>食物不只是一堆圆点：<strong>圆点、圆环、四角星、棱形宝石、月牙、旋风</strong>六种轮廓随机分布。远看一片光斑，近看各有形状——体积大的猎物掉落的食物一定带明显轮廓，让你在乱战里一眼认出「那块是肉」。</p>
+      </article>
+
+      <article class="card reveal" style="--accent: var(--yellow)">
+        <div class="card-icon">⚡</div>
+        <h3>加速消耗质量</h3>
+        <p>加速让你快约 1.73 倍，可以切入对手身前——代价是持续燃烧质量并从身后排出食物，越大越难，越快越弱。加速时蛇身会<strong>脉冲点亮</strong>：亮暗带沿身体向后流动、亮度抬高，让「正在冲刺」一眼可见，而不只是动得更快。</p>
+      </article>
+
+      <article class="card reveal" style="--accent: var(--purple)">
+        <div class="card-icon">🔭</div>
+        <h3>随体型缩放镜头</h3>
+        <p>你越大，镜头拉得越远。配合小地图，即使长成横跨屏幕的怪物，也依然能看清该往哪儿拐。</p>
+      </article>
+
+      <article class="card reveal" style="--accent: var(--orange)">
+        <div class="card-icon">🎨</div>
+        <h3>完全程序化渲染</h3>
+        <p>整个游戏<strong>没有任何图片文件</strong>——竞技场、蛇身、光晕、字体全部由代码绘制，所以它才可以只是一个 exe。</p>
+      </article>
+
+      <article class="card reveal" style="--accent: var(--green)">
+        <div class="card-icon">🎵</div>
+        <h3>程序化配乐</h3>
+        <p>配乐同样不是音频文件，而是实时合成的：Am-F-C-G 循环的合成器音序，且<strong>在你加速时整体提速</strong>，音效触发时自动压低音乐。吃食、击杀、撞墙致死各有独立音效。</p>
+      </article>
+
+      <article class="card reveal" style="--accent: var(--purple)">
+        <div class="card-icon">🐝</div>
+        <h3>三十一种皮肤</h3>
+        <p>除了十种纯色，还有<strong>带花纹的皮肤</strong>：斑马、老虎、蜜蜂、糖果棒、巧克力、珊瑚、夜空、霓虹线，以及国旗配色与角色配色（中国、巴西、阿根廷、葡萄牙、日本、法国、德国、乌克兰、印度、瑞典、小黄人、美人鱼……）。花纹是沿着身体分段循环的色带，所以一条蛇<strong>隔着一个屏幕也能认出来</strong>。选择界面每行十款、可翻页。</p>
+      </article>
+
+      <article class="card reveal" style="--accent: var(--cyan)">
+        <div class="card-icon">🌐</div>
+        <h3>十种语言</h3>
+        <p>简体中文、繁體中文、English、日本語、한국어、Русский、Español、Português、Français、Deutsch。每种语言用<strong>自己的文字</strong>排版，设置里可随时切换，选择会被记住。首次启动按系统语言自动匹配。</p>
+      </article>
+
+      <article class="card reveal" style="--accent: var(--pink)">
+        <div class="card-icon">🎛️</div>
+        <h3>完整设置菜单</h3>
+        <p>语言、鼠标模式、鼠标灵敏度、转向速度、音乐与音效音量、画质、全屏、帧率显示，全部可在游戏内调整并<strong>自动保存</strong>，下次启动原样恢复。</p>
+      </article>
+
+      <article class="card reveal" style="--accent: var(--green)">
+        <div class="card-icon">✨</div>
+        <h3>两档画质</h3>
+        <p>内部渲染可在 1280×720 与 <strong>2560×1440</strong> 之间切换，高画质下蛇身曲线与文字边缘由超采样抗锯齿得到真正的平滑，而不是把低分辨率图放大。按 <kbd>F11</kbd> 或直接点标题栏的 <strong>□</strong> 即可全屏，不改显示模式，切回即时还原窗口。全屏状态同样写进配置文件，下次启动直接以全屏打开。</p>
+      </article>
+
+      <article class="card reveal" style="--accent: var(--purple)">
+        <div class="card-icon">🖱️</div>
+        <h3>转速指令模型</h3>
+        <p>鼠标是<strong>速率指令</strong>而非位置累加器：光标移动快慢直接映射成持续转向速率，经一次平滑后施加，松手即停。响应在 1–26 px/帧区间严格线性（1.3 px 也有反应，无死区），超过上限则封顶不失控。灵敏度调的是「多少行程算满速」，转向速度调的是「转速上限」——两个滑杆各管一件事。</p>
+      </article>
+
+      <article class="card reveal" style="--accent: var(--green)">
+        <div class="card-icon">💡</div>
+        <h3>实时光照与辉光</h3>
+        <p>食物、蛇身、加速尾焰都作为<strong>真实光源</strong>参与一张低分辨率光照缓冲，再经模糊叠加回画面。光晕会互相累积，蛇身上的每一节都在发光——这是把画面从「黑底彩色圆点」推向有景深场景的关键一步。</p>
+      </article>
+
+      <article class="card reveal" style="--accent: var(--cyan)">
+        <div class="card-icon">🎥</div>
+        <h3>镜头与打击感</h3>
+        <p>镜头沿行进方向做<strong>前瞻跟随</strong>，加速时看得更远；击杀闪绿、死亡闪红全屏反馈，撞击有屏幕震动。加速的蛇在身后留下尾焰粒子，竞技场中漂浮着按三层视差排列的尘埃，让太空不再是一块死黑。</p>
+      </article>
+
+      <article class="card reveal" style="--accent: var(--pink)">
+        <div class="card-icon">⏸️</div>
+        <h3>暂停与退出确认</h3>
+        <p>游戏中按 <kbd>Esc</kbd> <strong>不再直接退出</strong>，而是打开暂停菜单：继续、重新开始、设置、返回主菜单、退出游戏。选择退出还要再确认一次，并明确告知设置已保存——误触也不会让一局白打。</p>
+        <p>暂停与设置期间<strong>模拟完全冻结</strong>：蛇不会移动，也不会因为你正在调音量而撞死。从暂停进设置再返回，会回到暂停菜单而不是标题界面，对局照常继续。</p>
+        <p>整个界面<strong>同时支持鼠标与键盘</strong>：暂停菜单的每一行、设置里的每一项都能直接点击，滑杆可以按住拖动连续调节。命中判定读取的是渲染器当帧发布的矩形，所以点击永远落在你看得见的那一行上——<strong>窗口缩放或全屏后依然精确</strong>。</p>
+        <p>开关类的行<strong>点一下就切换</strong>并同时选中，滑块<strong>点轨道即跳到该处</strong>，分区的标题条也可以点，直接跳到该区第一项。</p>
+      </article>
+
+      <article class="card reveal" style="--accent: var(--cyan)">
+        <div class="card-icon">💾</div>
+        <h3>设置自动记忆</h3>
+        <p>语言、鼠标模式、灵敏度、转向速度、音乐与音效音量、画质、全屏、帧率显示——<strong>每一项改动都立刻写入</strong> <code>snake_arena.ini</code>，下次启动原样恢复，连窗口被强制结束也不会丢。首次运行没有配置文件时，界面语言会按系统语言自动匹配。</p>
+      </article>
+
+      <article class="card reveal" style="--accent: var(--green)">
+        <div class="card-icon">🍭</div>
+        <h3>电影感菜单</h3>
+        <p>标题、设置、暂停三块界面共用一套材质：磨砂玻璃面板配受光顶边、圆角适中胶囊与左侧光标、带滑块旋钮的调节条。标题字做了三层叠印（外发光、实体、高光边），背景是<strong>三层视差的动态星空</strong>与缓慢呼吸的星云，上下再压一道电影黑边。</p>
+      </article>
+
+      <article class="card reveal" style="--accent: var(--amber)">
+        <div class="card-icon">👁️</div>
+        <h3>色觉辅助</h3>
+        <p>危险红与击杀绿在<strong>红色盲下的亮度差只有 0</strong>（实测），也就是两个信号会糊成一片。三档预设（绿色盲 / 红色盲 / 蓝黄色盲）把这对颜色推到亮度两端，另有独立的<strong>形状标记</strong>通道：撞墙前墙体出现一排尖角标记，你自己的蛇身上多一条白色脊柱条纹——即使颜色全部失效，信息依然在。</p>
+        <p>附加的"形状标记"不与配色绑定，正常色觉下同样更清楚，可以单独打开。</p>
+      </article>
+
+      <article class="card reveal" style="--accent: var(--purple)">
+        <div class="card-icon">📳</div>
+        <h3>镜头与闪光可调</h3>
+        <p>碰撞震屏与镜头前瞻都是"玩家没动、画面却在动"，各自给了独立滑杆，可以调到 0 完全关闭，调低也不会影响操作判定。</p>
+        <p>全屏击杀/死亡染色同样可调。关掉染色时刻意保留了<strong>边界警示环本身</strong>——它是常亮提示而非闪烁，所以降低特效强度不会让你失去"要撞墙了"这条信息。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 截图 ================= -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Gallery</span>
+      <h2>游戏<span class="grad">画面</span></h2>
+      <p class="lead">点击任意截图可放大查看。所有画面均为实机内录，非示意图。</p>
+    </div>
+
+    <div class="gallery">
+      <figure class="shot reveal" data-lb="assets/img/title.png" data-cap="标题界面 — 10 款皮肤实时预览">
+        <img src="assets/img/title.png" alt="SNAKE ARENA 标题界面与皮肤选择" loading="lazy">
+        <figcaption>标题界面<small>10 款皮肤实时预览，方向键切换</small></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-lb="assets/img/gameplay-big.png" data-cap="巨蛇围猎 — 长度 90 时的镜头与光晕">
+        <img src="assets/img/gameplay-big.png" alt="巨型紫色蛇身盘绕" loading="lazy">
+        <figcaption>巨蛇围猎<small>镜头随体型拉远，蛇身散出彩虹食物</small></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-lb="assets/img/gameplay-early.png" data-cap="开局 — 长度 12，排行榜与小地图就位">
+        <img src="assets/img/gameplay-early.png" alt="游戏开局画面，长度 12" loading="lazy">
+        <figcaption>开局阶段<small>长度 12，排行榜 / 小地图 / HUD 就位</small></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-lb="assets/img/shot1.png" data-cap="追逐食物 — 密集食物带">
+        <img src="assets/img/shot1.png" alt="蛇在密集食物带中穿行" loading="lazy">
+        <figcaption>进食与成长<small>触碰食物即增长，蛇身变长变粗</small></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-lb="assets/img/shot2.png" data-cap="加速突进 — 身后排出质量">
+        <img src="assets/img/shot2.png" alt="加速状态下的蛇与尾迹" loading="lazy">
+        <figcaption>加速突进<small>能量外溢，身后留下可被吃掉的质量</small></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-lb="assets/img/shot3.png" data-cap="边界 — 竞技场墙壁泛红警告">
+        <img src="assets/img/shot3.png" alt="圆形竞技场边界呈现红色警告" loading="lazy">
+        <figcaption>圆形边界<small>靠近墙壁时边缘逐渐泛红</small></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-lb="assets/img/shot5.png" data-cap="环形路线 — 沿着路径缠绕的身体模型">
+        <img src="assets/img/shot5.png" alt="蛇沿环形路线缠绕" loading="lazy">
+        <figcaption>身体路径模型<small>身体严格跟随蛇头走过的历史路径</small></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-lb="assets/img/settings.png" data-cap="设置界面 — 五个分区与实时预览">
+        <img src="assets/img/settings.png" alt="SNAKE ARENA 设置界面，含语言、操作、音频、画面、无障碍五个分区" loading="lazy">
+        <figcaption>设置界面<small>五个分区，右侧实时预览当前项的效果</small></figcaption>
+      </figure>
+
+      <figure class="shot reveal" data-lb="assets/img/pause.png" data-cap="暂停菜单 — 冻结对局，五项操作">
+        <img src="assets/img/pause.png" alt="SNAKE ARENA 暂停菜单" loading="lazy">
+        <figcaption>暂停菜单<small>模拟完全冻结，鼠标与键盘都能操作</small></figcaption>
+      </figure>
+
+      <figure class="shot reveal wide" data-lb="assets/img/soak.png" data-cap="长时间压测 — 食物场稳定在 2200 上限">
+        <img src="assets/img/soak.png" alt="长时间运行后的画面，食物场饱和" loading="lazy">
+        <figcaption>长时间压测<small>连续运行后食物场干净地稳定在上限</small></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 玩法 ================= -->
+<section id="rules">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Rules</span>
+      <h2>六条<span class="grad">生存法则</span></h2>
+      <p class="lead">规则很少，但每一条都决定了你能活多久。</p>
+    </div>
+
+    <div class="rules">
+      <div class="rule reveal">
+        <span class="rule-idx">RULE 01</span>
+        <h3>撞上别人的身体 = 立刻死亡</h3>
+        <p>没有血量，没有复活，没有第二次机会。碰到任何一条蛇的身体，这一局就结束了。</p>
+      </div>
+      <div class="rule reveal">
+        <span class="rule-idx">RULE 02</span>
+        <h3>撞上竞技场墙壁 = 死亡</h3>
+        <p>世界是圆的，不是方的。越靠近边界，边缘就越红——那是最最后的提醒。</p>
+      </div>
+      <div class="rule reveal">
+        <span class="rule-idx">RULE 03</span>
+        <h3>加速会烧掉你的质量</h3>
+        <p>加速同时让你更快、更小、更弱，并把烧掉的质量从身后排成食物。这是一个真正的取舍。</p>
+      </div>
+      <div class="rule reveal">
+        <span class="rule-idx">RULE 04</span>
+        <h3>死亡的身影就是食物</h3>
+        <p>任何蛇死亡时，它整条身体都会变成食物。所以最大的猎物，往往不是食物本身，而是另一条蛇。</p>
+      </div>
+      <div class="rule reveal">
+        <span class="rule-idx">RULE 05</span>
+        <h3>你永远不会把自己饿死</h3>
+        <p>质量存在下限（长度 8）。无论怎么加速，你都不会缩到消失——这是设计上的保底。</p>
+      </div>
+      <div class="rule reveal">
+        <span class="rule-idx">RULE 06</span>
+        <h3>巨型蛇转向更笨重</h3>
+        <p>相对自身体型，大蛇的转向更慢。这意味着再大的怪物，也总有机会被小蛇绕死。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 操作 ================= -->
+<section id="controls">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Controls</span>
+      <h2>操作方式</h2>
+      <p class="lead">鼠标为主，键盘为辅。整套操作不到十个键。</p>
+    </div>
+
+    <div class="keys">
+      <div class="key-row reveal"><kbd>鼠标</kbd><span>移动鼠标转向，停下保持朝向（转速指令，可在设置里切回指向模式）</span></div>
+      <div class="key-row reveal"><kbd>A / D</kbd><span>手动转向，以最大角速度旋转</span></div>
+      <div class="key-row reveal"><kbd>← / →</kbd><span>同上，方向键亦可转向</span></div>
+      <div class="key-row reveal"><kbd>空格</kbd><span>加速（持续按住）</span></div>
+      <div class="key-row reveal"><kbd>按住左键</kbd><span>加速的另一种按法</span></div>
+      <div class="key-row reveal"><kbd>↑ / ↓</kbd><span>标题界面：选择皮肤（<kbd>Enter</kbd> 开始游戏）</span></div>
+      <div class="key-row reveal"><kbd>S 或 点击</kbd><span>标题界面：打开设置</span></div>
+      <div class="key-row reveal"><kbd>↑↓ / ←→</kbd><span>设置界面：选择项目、调整数值（<kbd>PgUp</kbd>/<kbd>PgDn</kbd> 跳分区，<kbd>Esc</kbd> 返回）</span></div>
+      <div class="key-row reveal"><kbd>↑↓ · Enter</kbd><span>暂停菜单：选择项目并确认</span></div>
+      <div class="key-row reveal"><kbd>R</kbd><span>重新开始一局</span></div>
+      <div class="key-row reveal"><kbd>M</kbd><span>静音 / 恢复声音</span></div>
+      <div class="key-row reveal"><kbd>F11</kbd><span>切换全屏（标题栏 □ 同效）</span></div>
+      <div class="key-row reveal"><kbd>Esc</kbd><span>游戏中暂停（再按一次继续）；在标题界面退出游戏</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 技术 ================= -->
+<section id="tech">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Under the hood</span>
+      <h2>一个 <span class="grad">900 KB</span> 的完整游戏</h2>
+      <p class="lead">
+        C++17 编写，只依赖 Win32 + GDI + waveOut。没有引擎，没有素材包，连配乐和十种语言的
+        字形都是自己带的——双击就能玩。
+      </p>
+    </div>
+
+    <div class="split">
+      <div class="panel reveal">
+        <div class="panel-head">
+          <i class="dot r"></i><i class="dot y"></i><i class="dot g"></i>
+          <span>src/part03_world.h — 手感调参</span>
+        </div>
+        <pre class="code"><span class="c">// 决定手感的每一个数字都在这里</span>
+<span class="k">static const float</span> HEAD_SPEED  = <span class="n">185.0f</span>;  <span class="c">// px/s 巡航速度</span>
+<span class="k">static const float</span> BOOST_SPEED = <span class="n">320.0f</span>;  <span class="c">// px/s 加速 (~1.73x)</span>
+<span class="k">static const float</span> TURN_RATE   = <span class="n">4.20f</span>;   <span class="c">// rad/s 最大转向</span>
+<span class="k">static const float</span> BOOST_DRAIN = <span class="n">9.0f</span>;    <span class="c">// 每秒燃烧质量</span>
+<span class="k">static const float</span> BASE_RADIUS = <span class="n">5.6f</span>;    <span class="c">// 质量 0 时的头部半径</span>
+<span class="k">static const float</span> RADIUS_GROW = <span class="n">0.94f</span>;   <span class="c">// 每单位质量增加的半径</span>
+<span class="k">static const float</span> MASS_MIN    = <span class="n">8.0f</span>;    <span class="c">// 缩不下去的下限</span>
+<span class="k">static const int</span>   MAX_SNAKES  = <span class="n">14</span>;      <span class="c">// 1 玩家 + 13 Bot</span>
+<span class="k">static const float</span> WORLD_R     = <span class="n">2600.0f</span>;  <span class="c">// 圆形竞技场半径</span></pre>
+      </div>
+
+      <div class="panel reveal">
+        <div class="panel-head">
+          <i class="dot r"></i><i class="dot y"></i><i class="dot g"></i>
+          <span>技术规格</span>
+        </div>
+        <ul class="spec-list">
+          <li><span class="k">语言标准</span><span class="v">C++17</span></li>
+          <li><span class="k">图形接口</span><span class="v">Win32 + GDI</span></li>
+          <li><span class="k">编译产物</span><span class="v">单文件 exe</span></li>
+          <li><span class="k">外部素材</span><span class="v">0 个（图标除外）</span></li>
+          <li><span class="k">运行依赖</span><span class="v">无（静态链接）</span></li>
+          <li><span class="k">模拟步进</span><span class="v">固定 60 Hz</span></li>
+          <li><span class="k">内部帧缓冲</span><span class="v">1280×720 / 2560×1440 可选</span></li>
+          <li><span class="k">食物场上限</span><span class="v">2200 颗</span></li>
+          <li><span class="k">编译工具链</span><span class="v">w64devkit / g++ 16.2.0</span></li>
+          <li><span class="k">应用图标</span><span class="v">多尺寸 .ico（16→256）</span></li>
+          <li><span class="k">版本信息</span><span class="v">已嵌入 exe</span></li>
+          <li><span class="k">应用程序清单</span><span class="v">已嵌入（免游戏栏误挂载）</span></li>
+          <li><span class="k">音频输出</span><span class="v">waveOut / 22050 Hz 单声道</span></li>
+          <li><span class="k">配乐</span><span class="v">实时合成，无音频文件</span></li>
+          <li><span class="k">静音快捷键</span><span class="v">M</span></li>
+          <li><span class="k">界面语言</span><span class="v">10 种</span></li>
+          <li><span class="k">非拉丁字形</span><span class="v">519 个点阵字形，随 exe 分发</span></li>
+          <li><span class="k">字体来源</span><span class="v">Noto Sans（SIL OFL 开源）</span></li>
+          <li><span class="k">设置项</span><span class="v">语言 / 鼠标 / 灵敏度 / 转向 / 音量 / 画质 / 全屏 / 帧率</span></li>
+          <li><span class="k">设置分区</span><span class="v">语言 · 操作 · 音频 · 画面 · 无障碍 五组</span></li>
+          <li><span class="k">转向方式</span><span class="v">转速指令（默认）/ 指向光标</span></li>
+          <li><span class="k">全屏</span><span class="v">F11 或标题栏 □，不改显示模式，状态会记住</span></li>
+          <li><span class="k">设置记忆</span><span class="v">snake_arena.ini（与 exe 同目录）</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 下载 ================= -->
+<section id="download">
+  <div class="wrap">
+    <div class="dl reveal">
+      <span class="eyebrow" style="justify-content:center">Download</span>
+      <img class="dl-icon" src="assets/img/icon.png" alt="SNAKE ARENA 应用图标" width="88" height="88">
+      <h2>双击，然后开始吃</h2>
+      <p class="lead" style="max-width:560px;margin:0 auto">
+        没有安装程序，没有解压步骤。下载后直接运行，游戏会立刻打开标题界面。
+      </p>
+
+      <div class="dl-actions">
+        <a class="btn btn-primary" href="download/Snake.exe" download>⬇ 下载 Snake.exe（986 KB）</a>
+        <a class="btn btn-ghost" href="assets/img/gameplay-big.png" download>⬇ 下载游戏截图</a>
+      </div>
+
+      <p class="dl-note">
+        Windows 10 / 11 · 64 位 · 无需安装 · 无需 .NET 或运行库<br>
+        本程序未做代码签名，首次运行可能被 SmartScreen 提示「Windows 已保护你的电脑」——<br>
+        选择「更多信息 → 仍要运行」即可，同一文件只需确认一次。
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= 页脚 ================= -->
+<footer>
+  <div class="wrap foot">
+    <span>SNAKE ARENA · C++17 / Win32 / GDI 实验项目</span>
+    <span>
+      <a href="#top">回到顶部</a> ·
+      <a href="https://github.com/knagaitsev/slither.io-clone" target="_blank" rel="noopener">玩法参考</a>
+    </span>
+  </div>
+</footer>
+
+<!-- ================= 灯箱 ================= -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="截图预览">
+  <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
+  <div>
+    <img id="lbImg" src="" alt="放大截图">
+    <p class="lb-cap" id="lbCap"></p>
+  </div>
+</div>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
