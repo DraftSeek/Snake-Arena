@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  snake_manifest.xml - application manifest embedded into Snake.exe
+
+  Fixes the "Get an app to open this 'ms-gamingoverlay' link" popup that
+  appeared on every launch.
+
+  Windows Game Bar treats a window as a capture target when the process looks
+  like a game, then tries to attach through the ms-gamingoverlay protocol.  On
+  a machine without the Xbox Game Bar installed nothing owns that protocol, so
+  Windows reports that no app can open the link.  Declaring the compatibility
+  GUIDs below marks this as an ordinary Windows-aware Win32 desktop app and
+  keeps Game Bar from probing it.
+
+  NOTE: this file must stay pure ASCII.  windres stores the XML as raw bytes
+  and Windows parses it as UTF-8 per the declaration below; non-ASCII comment
+  text gets re-encoded by windres into invalid content, which makes SxS discard
+  the manifest and the exe then fails to start with WinError 14001.
+
+  SmartScreen ("Windows protected your PC") is NOT a manifest matter.  It is
+  inherent to unsigned, freshly-downloaded executables; only an EV code signing
+  certificate plus download reputation removes it.  "More info - Run anyway"
+  gets past it and the same file is not re-prompted.
+-->
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+
+  <assemblyIdentity
+      type="win32"
+      name="SnakeArena.Game"
+      version="1.0.0.0"
+      processorArchitecture="*" />
+
+  <description>Snake Arena - slither.io style multiplayer snake</description>
+
+  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
+    <security>
+      <requestedPrivileges>
+        <requestedExecutionLevel level="asInvoker" uiAccess="false" />
+      </requestedPrivileges>
+    </security>
+  </trustInfo>
+
+  <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
+    <application>
+      <supportedOS Id="{e2011457-1546-43c5-a5fe-008deee3d3f0}" />
+      <supportedOS Id="{35138b9a-5d96-4fbd-8e2d-a2440225f93a}" />
+      <supportedOS Id="{4a2f28e3-53b9-4441-ba9c-d69d4a4a6e38}" />
+      <supportedOS Id="{1f676c76-80e1-4239-95bb-83d0f6d0da78}" />
+      <supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}" />
+    </application>
+  </compatibility>
+
+  <application xmlns="urn:schemas-microsoft-com:asm.v3">
+    <windowsSettings>
+      <dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">PerMonitorV2, PerMonitor</dpiAwareness>
+      <longPathAware xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">true</longPathAware>
+    </windowsSettings>
+  </application>
+
+</assembly>
