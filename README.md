@@ -1,159 +1,85 @@
-SNAKE ARENA
-A 贪吃蛇大作战 / slither.io-style multiplayer snake game for Windows, written in
-C++17 with pure Win32 + GDI. Single executable, no installer, no assets folder, no
-runtime dependencies.
-Double-click Snake.exe and play.
+# 🐍 SNAKE ARENA
+
+> 一款面向 Windows 的 **贪吃蛇大作战 / slither.io 风格**多人蛇形游戏。
+> 使用 **C++17 + 纯 Win32 + GDI** 开发，单可执行文件，无需安装、无资源文件夹、无运行时依赖。
+
+[![Platform](https://img.shields.io/badge/platform-Windows-blue)](https://github.com/)
+[![Language](https://img.shields.io/badge/language-C%2B%2B17-orange)](https://github.com/)
+[![Rendering](https://img.shields.io/badge/rendering-Win32%20%2B%20GDI-green)](https://github.com/)
+[![License](https://img.shields.io/badge/license-MIT-lightgrey)](https://github.com/)
+
+双击 `Snake.exe` 即可开始游戏。
+
 ---
-The goal
-This is not classic Snake. You are a snake head that never stops moving forward.
-Steering only rotates you. Your body follows the path you have travelled, and it
-gets longer and thicker as you eat. You win by surviving and by making other
-snakes run into you - when they do, their entire body bursts into food that you
-can eat.
-That is the loop that made the mobile hit 贪吃蛇大作战 addictive, and it is what
-this game reproduces.
-Controls
-Action	Key
-Steer	Mouse (the snake heads toward the cursor)
-Steer (manual)	A / D or Left / Right arrows - spin at max turn rate
-Boost	Space or hold Left Mouse Button
-Restart	R
-Pick a skin	Click a card on the title screen, or A / D, then Enter
-Quit	Esc
-Fullscreen	F11
-Rules
-Running into another snake's body kills you instantly. No health, no second chance.
-Running into the arena wall kills you.
-Boost burns your mass and vents it behind you as edible pellets. It is a risk:
-you get faster and can cut people off, but you get smaller and weaker.
-When any snake dies its whole body converts into food, so a big kill is a
-giant meal. This is the core of the game.
-You cannot shrink below a floor (length 8), so you can never boost yourself to death.
-Larger snakes are slower to turn relative to their size, so giants are beatable.
-Features
-14 snakes in one arena - you plus 13 AI opponents with distinct skins.
-Bot AI that scores a fan of candidate headings against nearby food, walls and
-other snakes, hunts smaller snakes, and boosts when chasing.
-10 skins with live preview on the title screen.
-Curved, glowing arena with a grid floor and a boundary that tints red as you approach.
-Minimap showing your position and nearby rivals; the world is circular, not square.
-Live leaderboard ranked by length, with your row highlighted.
-Kill feed ("KAA KILLED TWISTER", "SERPENT CRASHED").
-Camera that zooms out as you grow, so a giant can still see to steer.
-Particles, screen shake, boost glow, death explosion, and a body that scatters
-into a rainbow trail of food.
-Fully procedural rendering - no image files at all, so the exe is self-contained.
-Running it
-```
+
+## 📑 目录
+
+- [🎮 游戏简介](#-游戏简介)
+- [🕹️ 操作说明](#️-操作说明)
+- [📜 游戏规则](#-游戏规则)
+- [✨ 核心特性](#-核心特性)
+- [🚀 快速运行](#-快速运行)
+- [🛠️ 编译构建](#️-编译构建)
+- [📁 源码结构](#-源码结构)
+- [⚙️ 手感参数调优](#️-手感参数调优)
+- [🧪 无头自测](#-无头自测)
+- [🙏 致谢](#-致谢)
+
+---
+
+## 🎮 游戏简介
+
+这不是传统贪吃蛇。你操控的蛇头会**持续向前移动**，转向只能改变行进方向；蛇身会跟随你走过的路径，并且在进食后变得**更长、更粗**。
+
+获胜方式：存活下来，并让其他蛇撞到你。当对手死亡时，它的整个身体会碎裂成可食用的食物。
+
+这正是移动端爆款《贪吃蛇大作战》的核心循环，本项目对其进行了原生 Windows 复刻。
+
+---
+
+## 🕹️ 操作说明
+
+| 功能 | 按键 / 操作 |
+| :--- | :--- |
+| 鼠标转向 | **鼠标移动**，蛇头朝向光标方向 |
+| 手动转向 | **A / D** 或 **← / →**，以最大转向速率旋转 |
+| 加速冲刺 | **空格** 或 **按住鼠标左键** |
+| 重新开始 | **R** |
+| 选择皮肤 | 标题界面点击卡片，或按 **A / D** 切换后按 **Enter** |
+| 退出游戏 | **Esc** |
+| 全屏切换 | **F11** |
+
+---
+
+## 📜 游戏规则
+
+- **撞到其他蛇的身体会立即死亡**，没有血量，也没有第二次机会。
+- **撞到竞技场边界会死亡**。
+- **加速会消耗自身质量**，并在身后喷出可食用的能量颗粒。这是一把双刃剑：速度更快、可以拦截对手，但自身会变小、变弱。
+- 任意蛇死亡后，全身都会转化为食物；击杀大型蛇相当于获得一顿大餐，这是游戏核心机制。
+- 蛇的长度最低不会低于 8，因此不会因为持续加速而把自己耗死。
+- 体型越大的蛇转向相对越慢，因此巨型蛇依然可以被击败。
+
+---
+
+## ✨ 核心特性
+
+- **14 条蛇同场竞技**：玩家 + 13 个拥有独立皮肤的 AI 对手。
+- **智能 Bot AI**：对候选前进方向进行评分，综合考虑附近食物、墙壁与其他蛇；会追捕小型蛇，并在追击时加速。
+- **10 款皮肤**：标题界面支持实时预览。
+- **弧形发光竞技场**：网格地面，靠近边界时边界会变为红色警示。
+- **小地图**：显示自身位置与附近对手；世界为圆形而非方形。
+- **实时排行榜**：按长度排序，高亮当前玩家所在行。
+- **击杀提示**：例如 `KAA KILLED TWISTER`、`SERPENT CRASHED`。
+- **动态摄像机**：蛇变大后镜头自动拉远，保证巨型蛇仍可观察转向。
+- **丰富视觉效果**：粒子、屏幕震动、加速辉光、死亡爆炸，蛇身碎裂为彩虹食物轨迹。
+- **全程序化渲染**：完全不依赖图片资源，`exe` 自包含。
+
+---
+
+## 🚀 快速运行
+
+直接运行：
+
+```bash
 Snake.exe
-```
-Or use PLAY.bat.
-The game runs at a fixed 60 Hz simulation step with a 1280x720 internal framebuffer,
-scaled smoothly to any window size. Resize the window freely — it letterboxes to
-preserve the aspect ratio.
-Rendering / flicker
-The window is double-buffered and uses a single-painter model, which matters if
-you ever touch the presentation code:
-The main loop renders into the framebuffer and composes the finished frame
-(scale + letterbox) into an off-screen back buffer, then calls `InvalidateRect`.
-`WM_PAINT` is the only thing that writes to the screen — a single `BitBlt`
-from the back buffer. Nothing else may paint.
-The window class has `hbrBackground = 0` (never erase the client) and
-`style = 0` (no `CS_*REDRAW`, no `CS_OWNDC`).
-Two rules that were learned the hard way:
-Never paint the window from the main loop while `WM_PAINT` also paints.
-Two painters racing on one surface is what produced the flicker the moment the
-window was left idle — with no input the loop spins flat out and issues blits
-far faster than the display, so each frame flashed.
-Never call `SetTimer(hwnd, 1, 1, 0)`. WM_TIMER is a low-priority generated
-message and Windows only synthesises WM_PAINT when the message queue is
-otherwise empty; a 1 ms timer starves painting entirely (measured 116 WM_TIMER
-to 1 WM_PAINT in 3 seconds), leaving a black window.
-Verify with the built-in audit, which samples the composed frame every tick and
-counts how many were predominantly black:
-```
-Snake.exe --flick 900        # title screen, 900 frames, no input
-Snake.exe --play --flick 900 # live match, 900 frames, no input
-```
-Both report `flick frames=900 blackFrames=0`.
-Building it
-Requires a C++17 compiler. This project was built with w64devkit (g++ 16.2.0).
-```
-build.bat
-```
-or manually:
-```
-python build.py
-g++ -std=c++17 -O2 -Wall -Wformat -mwindows Snake.cpp -o Snake.exe ^
-    -lgdi32 -luser32 -lwinmm -static -static-libgcc -static-libstdc++
-```
-Source layout
-`Snake.cpp` is generated — it is just the concatenation of the fragments in
-`src/`. Edit the fragments, never `Snake.cpp` directly, then re-run `build.py`.
-File	Contents
-`src/part01_core.h`	math, xorshift RNG, colour helpers, the framebuffer (AA circles, glow, lines)
-`src/part02_font.h`	hand-built 5x7 bitmap font, A-Z / 0-9 / punctuation
-`src/part03_world.h`	all feel-tuning constants and the 10 skin palettes
-`src/part04_sim.h`	game state, path sampling, orb spawning, particles, match setup
-`src/part05_update.h`	steering, bot AI, boost, collisions, the per-frame step
-`src/part06_render.h`	arena, snakes, food, HUD, minimap, leaderboard, menus
-`src/part07_main.h`	Win32 shell, input, letterboxed presentation, headless self-test
-Tuning the feel
-Every number that defines how it plays lives at the top of `src/part03_world.h`:
-```cpp
-static const float HEAD_SPEED   = 185.0f;   // px/s cruise
-static const float BOOST_SPEED  = 320.0f;   // px/s while boosting  (~1.73x)
-static const float TURN_RATE    = 4.20f;    // rad/s max steer
-static const float BOOST_DRAIN  = 9.0f;     // mass burned per second
-static const float BASE_RADIUS  = 5.6f;     // head radius at mass 0
-static const float RADIUS_GROW  = 0.94f;    // radius per mass unit
-static const float MASS_MIN     = 8.0f;     // you cannot shrink below this
-static const int   MAX_SNAKES   = 14;       // 1 player + 13 bots
-static const float WORLD_R      = 2600.0f;  // circular arena radius
-```
-The defaults were chosen against the reference implementations (see Credits) -
-notably `HEAD_SPEED = 185` and `TURN_RATE = 4.125`, which come straight from a
-C++ slither.io client's constants.
-Headless self-test
-The exe can render a frame and report simulation state with no window, which is how
-the gameplay was verified:
-```
-Snake.exe --shot out.bmp <seconds> <action>
-```
-action	scenario
-0	idle, no input
-1	fly toward the nearest food
-2	chase food while boosting
-3	manual spin (hold right)
-4	title screen
-5	force a death, show the death screen
-6	measured growth run on a controlled food lane
-7	same, no boost (baseline)
-8	measured boost run (mass must fall, orbs must rise)
-9	frozen, no steering
-10	drive into a parked 40-mass bot (must die, must scatter food)
-Extra switches (used for the rendering work above):
-switch	effect
-`--play`	skip the title screen and open straight into a live match
-`--flick N`	run the real window loop for N frames auditing how many were black
-It writes the BMP plus a one-line summary to `snake_selftest.txt`:
-```
-wrote out.bmp  t=25.0s  state=1  mass=90  rank=2/14  kills=3  bodies=14  orbs=2200(+2200)
-```
-Sample verified runs:
-action	result
-10, 2 s	`state=2` (died on impact), orbs `10 -> 76 (+67)` from the 40-mass bot
-8, 3 s	mass `12 -> 8`, orbs `9 -> 63` - boost burned mass and vented it as food
-6, 4 s	mass `12 -> 23` - steady growth from touching food
-2, 20 s	mass `93`, `kills=2` - a full match arc
-1, 60 s	survives 60 s, orb field saturates cleanly at its cap of 2200
-Credits
-The gameplay rules were reverse-engineered from public slither.io-family
-implementations, which is exactly the "copy what works" brief:
-knagaitsev/slither.io-clone (Phaser/JS) - the head-path body model, the
-shortest-arc mouse steering, the boost = 1.54x speed rule, and the
-"destroyed snake scatters its path as food" mechanic.
-ivan-matveev/slithercc (C++/SDL2) - concrete constants: `snake_speed 185`,
-`snake_angular_speed 4.125`, `game_radius 21600`, `snake_max_part_count 411`.
-No code was copied verbatim; the mechanics were reimplemented from scratch in
-plain Win32/GDI. All rendering is procedural, so there are no third-party art assets.
